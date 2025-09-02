@@ -110,6 +110,10 @@ Markers are randomly offset within each region to avoid overlapping.
 ## Future Improvements
 
 - **Precise geocoding**: Use comprehensive Swiss postal code database
+- **API-based geocoding**: Implement Swiss Federal Geoportal API for exact coordinates
+  ```
+  https://api3.geo.admin.ch/rest/services/api/SearchServer?searchText=8820&origins=zipcode&type=locations&sr=4326&geometryFormat=geojson
+  ```
 - **Clustering**: Group nearby markers for better visualization  
 - **Filters**: Allow filtering by postal code region or price range
 - **Mobile optimization**: Responsive design for mobile devices
