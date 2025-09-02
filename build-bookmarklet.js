@@ -7,9 +7,13 @@ let code = fs.readFileSync('bookmarklet-dev.js', 'utf8');
 code = code.replace(/^function runBookmarklet\(\) \{/, '');
 code = code.replace(/\}$/, '');
 
-// Don't remove comments that might break URLs - keep it simple
+// Remove comments carefully - avoid breaking URLs
+// Only remove comments that start at beginning of line or after whitespace
+code = code.replace(/^\s*\/\/.*$/gm, ''); // Remove line comments at start of line
+code = code.replace(/\s\/\/[^\/].*$/gm, ''); // Remove line comments after space (but not //)
+code = code.replace(/\/\*[\s\S]*?\*\//g, ''); // Remove block comments
 
-// Much simpler minification - just remove comments and some spacing
+// Minification - collapse whitespace
 code = code.replace(/\s+/g, ' '); // Collapse multiple spaces to single space
 code = code.trim();
 
